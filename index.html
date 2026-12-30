@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ibrahim's Picks - Order from Minna</title>
+<meta name="claude:search" content="A luxury-style order page for an independent Jumia JForce sales consultant, with tabs and 3D cards. Buyers choose a category and send a request on WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f0b10;--card:#1b141d;--ink:#f7efe4;--soft:#b9abb8;--line:#3b2d3d;--gold:#e2b866;--dark:#1a1206;--card2:#2a1b2d;--glow:#3a1f3d;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fbf6ee;--card:#fff;--card2:#f6e9f1;--ink:#241a26;--soft:#665a68;--line:#e4d6dd;--gold:#85601a;--glow:#f1d9ea;color-scheme:light}}
+:root[data-theme=light]{--bg:#fbf6ee;--card:#fff;--card2:#f6e9f1;--ink:#241a26;--soft:#665a68;--line:#e4d6dd;--gold:#85601a;--glow:#f1d9ea;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0,var(--glow) 0,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px 18px 56px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:8px 0 16px}h2{font-size:1.7rem}
+.gold{color:var(--gold)}.soft{color:var(--soft)}[hidden]{display:none!important}
+.btn{display:inline-block;border:0;border-radius:40px;padding:13px 26px;background:linear-gradient(120deg,#f6dda0,#e2b866,#c99a48);color:var(--dark);font:700 1rem system-ui;cursor:pointer;text-decoration:none;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:var(--ink);text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:30px}nav a[aria-current]{border-color:var(--gold);color:var(--gold)}</style>
+<header>
+<b class="gold" style="letter-spacing:.2em">IBRAHIM'S PICKS</b>
+<nav><a href="#home">Home</a><a href="#collections">Collections</a><a href="#order">Order</a><a href="#help">How it works</a><button type="button" id="theme" style="font:inherit;color:var(--ink);background:none;padding:7px 14px;border:1px solid var(--line);border-radius:30px;cursor:pointer"></button></nav>
+</header>
+
+<style>.hero{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:36px 0}.hero>div:first-child{flex:1 1 320px;min-width:0}</style>
+<section class="page" id="home">
+<div class="hero">
+<div>
+<p class="gold">Fashion · Fragrance · Everything else · Minna</p>
+<h1>Luxury finds, ordered for you.</h1>
+<p class="soft">Tell me what you love. I'll find it on Jumia, send you the full price, and order only when you say yes.</p>
+<p><a class="btn" href="#order">Start your order</a> &nbsp;<a href="#finder" id="toFinder" style="color:var(--gold)">Help me pick a perfume</a></p>
+</div>
+</div>
+
+<style>.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.trust div{padding:16px;border-top:2px solid var(--gold);background:var(--card);border-radius:12px}.finder{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--card);display:grid;gap:12px;max-width:560px}select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}</style>
+<div class="trust">
+<div><b class="gold">Price first</b><br>You see the full price, with delivery, before anything is ordered.</div>
+<div><b class="gold">Pay on delivery</b><br>Available in many cases. I'll confirm for your item and area.</div>
+<div><b class="gold">A real person</b><br>Ask me questions on WhatsApp before and after you order.</div>
+</div>
+
+<div class="finder" id="finder">
+<h2 style="margin:0">Find your perfume</h2>
+<label>Who is it for?<select id="who"><option>A woman</option><option>A man</option><option>Anyone (unisex)</option></select></label>
+<label>What kind of smell?<select id="smell"><option>Fresh and light</option><option>Sweet, like vanilla</option><option>Flowery</option><option>Strong oud</option><option>Not sure, suggest one</option></select></label>
+<label>Budget<select id="range"><option>Under ₦5,000</option><option>₦5,000 to ₦15,000</option><option>₦15,000 to ₦50,000</option><option>Above ₦50,000</option></select></label>
+<button type="button" class="btn" id="find">Request my match</button>
+</div>
+</section>
+
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;perspective:900px}.card{min-height:170px;text-align:left;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--card),var(--card2));color:var(--ink);font:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .2s,border-color .2s;box-shadow:0 12px 26px #0003}.card:hover,.card:focus-visible{border-color:var(--gold)}.card h3{margin:0 0 8px;font-size:1.35rem;color:var(--gold);transform:translateZ(35px)}.card span{display:block;transform:translateZ(18px)}</style>
+<section class="page" id="collections">
+<h2>Collections</h2>
+<p class="soft">Tap a category, or type what you need. Availability and price depend on what Jumia has at the time.</p>
+<label style="max-width:560px;margin-bottom:10px">What do you need?<input id="want" placeholder="e.g. standing fan"></label>
+<p><button type="button" class="btn" id="ask">Request it</button></p>
+<div class="grid">
+<button type="button" class="card" data-item="Perfume"><h3>Fragrance</h3><span>Perfumes, body mists, gift sets.</span></button>
+<button type="button" class="card" data-item="Fashion"><h3>Fashion</h3><span>Clothes, shoes, bags, watches.</span></button>
+<button type="button" class="card" data-item="Health and beauty"><h3>Health and Beauty</h3><span>Skin, hair, make-up, personal care.</span></button>
+<button type="button" class="card" data-item="Phone or tablet"><h3>Phones and Tablets</h3><span>Phones, tablets, chargers, earphones.</span></button>
+<button type="button" class="card" data-item="Electronics"><h3>Electronics</h3><span>TVs, speakers, cameras.</span></button>
+<button type="button" class="card" data-item="Appliance"><h3>Appliances</h3><span>Fans, blenders, irons, fridges.</span></button>
+<button type="button" class="card" data-item="Home or office item"><h3>Home and Office</h3><span>Furniture, kitchen, bedding, stationery.</span></button>
+<button type="button" class="card" data-item="Computing item"><h3>Computing</h3><span>Laptops, printers, storage.</span></button>
+<button type="button" class="card" data-item="Groceries"><h3>Supermarket</h3><span>Food, drinks, household supplies.</span></button>
+<button type="button" class="card" data-item="Baby product"><h3>Baby Products</h3><span>Diapers, feeding, baby care.</span></button>
+<button type="button" class="card" data-item="Gaming item"><h3>Gaming</h3><span>Consoles, pads, games.</span></button>
+<button type="button" class="card" data-item="Sport item"><h3>Sport and Fitness</h3><span>Gym gear and sportswear.</span></button>
+<button type="button" class="card" data-item="Car or bike item"><h3>Automobile</h3><span>Car care and accessories.</span></button>
+<button type="button" class="card" data-item="Book"><h3>Books</h3><span>School books and more.</span></button>
+<button type="button" class="card" data-item=""><h3>Anything else</h3><span>If you don't see it, just ask.</span></button>
+</div>
+</section>
+
+<style>form{display:grid;gap:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}label{display:grid;gap:4px}input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}#out{display:grid;gap:10px}</style>
+<section class="page" id="order">
+<h2>Your request</h2>
+<form id="f">
+<label>Your name<input id="name" required autocomplete="name"></label>
+<label>Your phone number<input id="phone" type="tel" required autocomplete="tel"></label>
+<label>Item you want (or paste a product link)<textarea id="item" rows="3" required></textarea></label>
+<label>Your budget in ₦<input id="budget" inputmode="numeric"></label>
+<label>Your area<input id="area" required placeholder="e.g. Bosso"></label>
+<button class="btn" type="submit">Prepare my request</button>
+<div id="out" hidden>
+<a class="btn" id="wa" target="_blank" rel="noopener">Open WhatsApp and press Send</a>
+<p class="soft">If WhatsApp doesn't open, send this to +234 907 484 1160:</p>
+<textarea id="msg" rows="7" readonly></textarea>
+</div>
+</form>
+</section>
+
+<section class="page" id="help">
+<h2>How it works</h2>
+<ol>
+<li>Send your request on WhatsApp.</li>
+<li>I reply with the item and the full price, including delivery.</li>
+<li>If you agree, I place the order on Jumia.</li>
+<li>You receive it by delivery or at a pickup station, where available.</li>
+</ol>
+<p class="soft">Nothing is ordered until you say yes. Your details are only used to handle your request.</p>
+<style>details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}</style>
+<h2>Questions buyers ask</h2>
+<details><summary>How much is delivery?</summary><p>It depends on the item and your location. I include it in the price I send you.</p></details>
+<details><summary>How long does it take?</summary><p>It depends on the seller and where the item ships from. I'll tell you the estimated date before you agree.</p></details>
+<details><summary>What if the item is wrong or damaged?</summary><p>Message me quickly and keep the packaging. I'll help you request a return under Jumia's return policy.</p></details>
+<details><summary>Is the perfume original?</summary><p>Ask me before ordering. I'll show you the seller, ratings and reviews on Jumia so you can decide.</p></details>
+</section>
+
+<p class="soft" style="margin-top:40px;font-size:.85rem">Run by an independent Jumia JForce sales consultant. This is not an official Jumia website.</p>
+</main>
+<a class="btn" href="https://wa.me/2349074841160?text=Hello%20Ibrahim%2C%20I%20have%20a%20question." target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:14px;box-shadow:0 8px 24px #0009">Chat on WhatsApp</a>
+<script>
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+function show(){
+  const id=pages.some(p=>'#'+p.id===location.hash)?location.hash.slice(1):'home';
+  pages.forEach(p=>p.hidden=p.id!==id);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:light)');
+const isLight=()=>root.dataset.theme?root.dataset.theme==='light':mq.matches;
+const label=()=>$('theme').textContent=isLight()?'Dark mode':'Light mode';
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t;}catch(e){}
+$('theme').onclick=()=>{root.dataset.theme=isLight()?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}label();};
+mq.addEventListener('change',label);new MutationObserver(label).observe(root,{attributeFilter:['data-theme']});label();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.card').forEach(c=>{
+  c.onclick=()=>{$('item').value=c.dataset.item?c.dataset.item+': ':'';$('out').hidden=true;location.hash='order';setTimeout(()=>$('item').focus(),50);};
+  if(calm)return;
+  c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*18}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*18}deg)`;};
+  c.onpointerleave=()=>c.style.transform='';
+});
+$('toFinder').onclick=e=>{e.preventDefault();$('finder').scrollIntoView({behavior:calm?'auto':'smooth'});};
+$('find').onclick=()=>{$('item').value=`Perfume for ${$('who').value.toLowerCase()}, ${$('smell').value.toLowerCase()}`;$('budget').value=$('range').value.replace(/₦/g,'');$('out').hidden=true;location.hash='order';};
+$('ask').onclick=()=>{$('item').value=$('want').value;$('out').hidden=true;location.hash='order';};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=`Hello Ibrahim, I want to order.\nName: ${$('name').value}\nPhone: ${$('phone').value}\nItem: ${$('item').value}\nBudget: ₦${$('budget').value||'not sure'}\nArea: ${$('area').value}`;
+  $('msg').value=m;
+  $('wa').href='https://wa.me/2349074841160?text='+encodeURIComponent(m);
+  $('out').hidden=false;
+  $('out').scrollIntoView({block:'nearest'});
+});
+$('f').addEventListener('input',e=>{if(e.target.id!=='msg')$('out').hidden=true;});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
