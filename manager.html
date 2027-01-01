@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Manager - Ibrahim's Plug</title><link rel="icon" href="logo.png">
+<style>
+body{margin:0;background:#0c090d;color:#f7efe4;font:15px/1.6 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:22px 18px 60px}
+h1,h2{font-family:Georgia,serif;font-weight:400;color:#e2b866;margin:22px 0 10px}a{color:#e2b866}.soft{color:#b5a9b3}[hidden]{display:none!important}
+input,select,textarea,button{font:inherit;color:#f7efe4;background:#161118;border:1px solid #3a2e3d;border-radius:8px;padding:10px 12px;box-sizing:border-box}
+input,select,textarea{width:100%}button{cursor:pointer}button.gold{background:linear-gradient(120deg,#f3dca2,#c99a48);color:#1a1206;border:0;font-weight:600}
+.box{background:#161118;border:1px solid #2f2531;border-radius:14px;padding:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cards b{display:block;font-size:2rem;color:#e2b866}form{display:grid;gap:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs [aria-selected=true]{border-color:#e2b866;color:#e2b866}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px}.bars div{flex:1;background:linear-gradient(#f3dca2,#8a6426);border-radius:4px 4px 0 0;min-height:2px}
+.days{display:flex;gap:5px;font-size:.65rem}.days span{flex:1;text-align:center}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #2f2531;padding:10px 0}.row>span{flex:1;min-width:0}.row img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+#msg{position:sticky;top:0;background:#2a1f12;border:1px solid #e2b866;border-radius:8px;padding:10px;z-index:2}
+</style>
+</head>
+<body><main>
+<a href="./">← View website</a>
+<h1>Ibrahim's Plug Manager</h1>
+<p id="msg" hidden role="status"></p>
+<form id="login" class="box"><p>Paste your GitHub access key to open. It is saved on this device only.</p><input id="key" type="password" required placeholder="GitHub access key"><button class="gold">Open</button></form>
+<div id="panel" hidden>
+<div class="tabs" role="tablist"><button data-tab="dash" aria-selected="true">Dashboard</button><button data-tab="prod">Products</button><button data-tab="rev">Reviews</button><button id="logout">Log out</button></div>
+<section id="dash">
+<div class="cards" id="totals"></div>
+<h2>Page views, last 14 days</h2><div class="box"><div class="bars" id="bars"></div><div class="days" id="days"></div></div>
+<h2>Most requested products</h2><div class="box" id="top"></div>
+<p class="soft">Counts website activity only, starting today. Your own visits on this device are not counted after you log in. "Requests prepared" does not prove the customer pressed Send on WhatsApp. Instagram views are shown in Instagram.</p>
+</section>
+<section id="prod" hidden>
+<h2 id="ftitle">Add a product</h2>
+<form id="pf" class="box">
+<input id="name" required maxlength="60" placeholder="Product name">
+<select id="cat"><option>Fragrance</option><option>Fashion</option><option>Tech</option><option>Home</option><option>Gaming</option></select>
+<textarea id="desc" maxlength="160" placeholder="Short description"></textarea>
+<input id="price" type="number" min="0" placeholder="Price in ₦ (leave empty for 'Price on request')">
+<input id="link" type="url" placeholder="Jumia link, for your own record (saved in a public file)">
+<label>Photo<input id="photo" type="file" accept="image/*"></label>
+<label><input id="hidden" type="checkbox" style="width:auto"> Hide from website</label>
+<button class="gold" id="save">Save product</button><button type="button" id="cancel" hidden>Cancel editing</button>
+</form>
+<h2>Your products</h2><div id="list"></div>
+</section>
+<section id="rev" hidden>
+<h2>Add a real customer review</h2><p class="soft">Only add words a customer really sent you, after they agree.</p>
+<form id="rf" class="box"><input id="rname" required maxlength="30" placeholder="First name"><textarea id="rtext" required maxlength="300" placeholder="What they said"></textarea><button class="gold">Publish review</button></form>
+<div id="rlist"></div>
+</section>
+</div>
+</main>
+<script>
+const REPO='NO-ONE-git/ibrahimplug',STATS='https://ibrahimplug-stats.ibrahimmuazzam2030.workers.dev';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let key='',products=[],reviews=[],editing=null;
+try{key=localStorage.getItem('ip-key')||''}catch(e){}
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+async function gh(path,method='GET',body){const r=await fetch('https://api.github.com/repos/'+REPO+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error('GitHub error '+r.status);return r.json()}
+const b64=s=>{let o='';new TextEncoder().encode(s).forEach(c=>o+=String.fromCharCode(c));return btoa(o)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function read(file){const f=await gh('/contents/'+file);return{sha:f.sha,data:JSON.parse(unb64(f.content))}}
+async function change(file,fn,message){const{sha,data}=await read(file),next=fn(data);await gh('/contents/'+file,'PUT',{message,sha,content:b64(JSON.stringify(next,null,1))});return next}
+async function busy(fn){document.querySelectorAll('button').forEach(b=>b.disabled=true);say('Saving...');try{await fn();say('Saved. The website updates in about a minute.')}catch(e){say('Not saved: '+e.message+'. Try again.')}document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+async function shrink(file){const img=await createImageBitmap(file),s=Math.min(1,900/Math.max(img.width,img.height)),c=el('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
+function reset(){editing=null;$('pf').reset();$('ftitle').textContent='Add a product';$('cancel').hidden=true}
+const action=(text,fn)=>{const b=el('button','',text);b.type='button';b.onclick=fn;return b};
+function drawProducts(){$('list').replaceChildren(...products.map(p=>{const r=el('div','row');if(p.img){const i=el('img');i.src=/^https:/.test(p.img)?p.img:'https://raw.githubusercontent.com/'+REPO+'/main/'+p.img;i.alt='';r.append(i)}
+r.append(el('span','',p.name+' · '+(p.price?'₦'+Number(p.price).toLocaleString():'on request')+(p.hidden?' · hidden':'')),
+action('Edit',()=>{editing=p.id;for(const k of['name','cat','desc','price','link'])$(k).value=p[k]??'';$('hidden').checked=p.hidden;$('photo').value='';$('ftitle').textContent='Edit '+p.name;$('cancel').hidden=false;$('pf').scrollIntoView()}),
+action('Delete',()=>{if(confirm('Delete '+p.name+'?'))busy(async()=>{products=await change('products.json',l=>l.filter(x=>x.id!==p.id),'Delete product');drawProducts();reset()})}));return r}))}
+function drawReviews(){$('rlist').replaceChildren(...reviews.map((v,n)=>{const r=el('div','row');r.append(el('span','',v.name+': '+v.text),action('Delete',()=>{if(confirm('Delete this review?'))busy(async()=>{reviews=await change('reviews.json',l=>l.filter((x,i)=>i!==n),'Delete review');drawReviews()})}));return r}))}
+$('pf').onsubmit=e=>{e.preventDefault();busy(async()=>{
+const id=editing||'p'+Date.now().toString(36),old=products.find(p=>p.id===id)||{};
+const p={...old,id,name:$('name').value.trim(),cat:$('cat').value,desc:$('desc').value.trim(),price:Number($('price').value)||null,link:$('link').value.trim(),hidden:$('hidden').checked,img:old.img||'',checked:old.checked||''};
+if(p.price!==old.price)p.from=p.star=false;if(p.price!==old.price)p.checked=p.price?'price on '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const f=$('photo').files[0];if(f){const path='img/'+id+'-'+Date.now().toString(36)+'.jpg';await gh('/contents/'+path,'PUT',{message:'Add photo',content:(await shrink(f)).split(',')[1]});p.img=path}
+products=await change('products.json',l=>l.some(x=>x.id===id)?l.map(x=>x.id===id?p:x):[p,...l],'Save product '+p.name);drawProducts();reset()})};
+$('cancel').onclick=reset;
+$('rf').onsubmit=e=>{e.preventDefault();busy(async()=>{const v={name:$('rname').value.trim(),text:$('rtext').value.trim()};reviews=await change('reviews.json',l=>[v,...l],'Add review');$('rf').reset();drawReviews()})};
+async function dashboard(){try{const s=await(await fetch(STATS+'/stats')).json();const sum=(k,d)=>s.daily.filter(r=>r.kind===k&&(!d||r.day===d)).reduce((a,r)=>a+r.n,0);
+$('totals').replaceChildren(...[['view','Page views'],['visitor','Visitors'],['product','Product requests'],['request','Requests prepared'],['whatsapp','WhatsApp taps']].map(([k,l])=>{const c=el('div','box');c.append(el('span','soft',l),el('b','',(s.total.find(r=>r.kind===k)||{}).n||0),el('span','soft','Today: '+sum(k,s.today)));return c}));
+const days=[...Array(14)].map((_,i)=>new Date(Date.parse(s.today)-(13-i)*864e5).toISOString().slice(0,10)),v=days.map(d=>sum('view',d)),max=Math.max(1,...v);
+$('bars').replaceChildren(...v.map((n,i)=>{const b=el('div');b.style.height=n/max*100+'%';b.title=days[i]+': '+n;return b}));$('days').replaceChildren(...days.map((d,i)=>el('span','',d.slice(8)+' ('+v[i]+')')));
+$('top').replaceChildren(...(s.top.length?s.top.map(r=>el('div','row',r.label+': '+r.n)):[el('span','soft','No product requests yet.')]))}catch(e){$('totals').textContent='Could not load the counts. Refresh to try again.'}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b})});
+async function unlock(){say('Opening...');try{const repo=await gh('');if(!repo.permissions||!repo.permissions.push)throw new Error('this key cannot edit the website');
+[products,reviews]=[(await read('products.json')).data,(await read('reviews.json')).data];try{localStorage.setItem('ip-key',key)}catch(e){}$('login').hidden=true;$('panel').hidden=false;say('');drawProducts();drawReviews();dashboard()}
+catch(e){say('Could not open: '+e.message+'. Check the key.')}}
+$('login').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();unlock()};
+$('logout').onclick=()=>{try{localStorage.removeItem('ip-key')}catch(e){}location.reload()};
+if(key)unlock();
+</script>
+</body></html>
